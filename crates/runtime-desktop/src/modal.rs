@@ -212,12 +212,13 @@ pub enum ModalSection {
    },
    /// A dropdown showing `chosen`. `toggle` opens and closes its menu of
    /// `options` (label, whether chosen, what picking it does), drawn under it
-   /// while `open`.
+   /// while `open`, with checkmarks on chosen options when `checks`.
    Select {
       label:       String,
       description: Option<String>,
       chosen:      String,
       open:        bool,
+      checks:      bool,
       toggle:      OnPress,
       options:     Vec<(String, bool, OnPress)>,
    },
@@ -3170,6 +3171,7 @@ fn build_page_body(
             description,
             chosen,
             open,
+            checks,
             toggle,
             options,
          } => {
@@ -3197,7 +3199,8 @@ fn build_page_body(
                }
                div
             };
-            if let Some((picker, menu)) = gpui::dropdown(chosen, *open, &labels, pressable) {
+            if let Some((picker, menu)) = gpui::dropdown(chosen, *open, &labels, *checks, pressable)
+            {
                block = gpui::push_div(block, picker);
                if let Some(menu) = menu {
                   block = gpui::push_div(block, menu);
